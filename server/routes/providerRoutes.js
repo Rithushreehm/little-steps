@@ -6,7 +6,8 @@ const {
     registerProvider,
     getMyProviderProfile,
     updateProviderProfile,
-    updateInfrastructure
+    updateInfrastructure,
+    addCenterPhoto
 } = require('../controllers/providerController');
 
 const { protect } = require('../middleware/authMiddleware');
@@ -22,5 +23,8 @@ router.get('/profile', protect, authorize('provider'), getMyProviderProfile);
 router.put('/profile', protect, authorize('provider'), updateProviderProfile);
 
 router.put('/infrastructure', protect, authorize('provider'), updateInfrastructure);
+
+// Add center photo
+router.post('/photos', protect, authorize('provider'), addCenterPhoto);
 
 module.exports = router;

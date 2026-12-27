@@ -25,6 +25,26 @@ app.use('/api/users', userRoutes);
 const providerRoutes = require('./routes/providerRoutes');
 app.use('/api/providers', providerRoutes);
 
+// Caregiver routes
+const caregiverRoutes = require('./routes/caregiverRoutes');
+app.use('/api/caregivers', caregiverRoutes);
+
+// Availability routes
+const availabilityRoutes = require('./routes/availabilityRoutes');
+app.use('/api/availability', availabilityRoutes);
+
+// Pricing routes
+const pricingRoutes = require('./routes/pricingRoutes');
+app.use('/api/pricing', pricingRoutes);
+
+// Booking routes
+const bookingRoutes = require('./routes/bookingRoutes');
+app.use('/api/bookings', bookingRoutes);
+
+// Admin routes
+const adminRoutes = require('./routes/adminRoutes');
+app.use('/api/admin', adminRoutes);
+
 // Test routes
 const testRoutes = require('./routes/testRoutes');
 app.use('/api/test', testRoutes);

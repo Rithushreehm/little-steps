@@ -164,10 +164,50 @@ const updateInfrastructure = async (req, res) => {
 };
 
 
+const addCenterPhoto = async (req, res) => {
+    try {
+        const provider = await Provider.findOne({
+            user: req.user._id
+        });
+
+        if (!provider) {
+            return res.status(404).json({
+                message: 'Provider profile not found'
+            });
+        }
+
+        const { imageUrl, description } = req.body;
+
+        if (!imageUrl) {
+            return res.status(400).json({
+                message: 'Image URL is required'
+            });
+        }
+
+        provider.photos.push({
+            imageUrl,
+            description: description || ''
+        });
+
+        await provider.save();
+
+        res.status(201).json({
+            message: 'Center photo added successfully!',
+            photos: provider.photos
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: 'Failed to add center photo',
+            error: error.message
+        });
+    }
+};
 
 module.exports = {
     registerProvider,
     getMyProviderProfile,
     updateProviderProfile,
-    updateInfrastructure
+    updateInfrastructure,
+    addCenterPhoto
 };
