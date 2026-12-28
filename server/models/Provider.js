@@ -81,7 +81,33 @@ const providerSchema = new mongoose.Schema(
             }
         },
 
+        // Daycare search and service availability
+        is24x7: {
+            type: Boolean,
+            default: false
+        },
+
+        ageGroups: [{
+            type: String,
+            enum: ['infant', 'toddler', 'preschool']
+        }],
+
+        careTimings: [{
+            type: String,
+            enum: ['day', 'night', 'emergency']
+        }],
+
+        emergencyCare: {
+            type: Boolean,
+            default: false
+        },
+
         isApproved: {
+            type: Boolean,
+            default: false
+        },
+
+        isRejected: {
             type: Boolean,
             default: false
         }

@@ -85,14 +85,12 @@ const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        // Check required fields
         if (!email || !password) {
             return res.status(400).json({
                 message: 'Email and password are required'
             });
         }
 
-        // Find user by email
         const user = await User.findOne({
             email: email.toLowerCase()
         });
@@ -103,7 +101,6 @@ const loginUser = async (req, res) => {
             });
         }
 
-        // Compare entered password with hashed password
         const isMatch = await user.comparePassword(password);
 
         if (!isMatch) {
@@ -112,7 +109,13 @@ const loginUser = async (req, res) => {
             });
         }
 
-        // Generate JWT token
+        // Block rejected accounts
+        if (user.isRejected) {
+            return res.status(403).json({
+                message: 'Your account has been rejected. Please contact support.'
+            });
+        }
+
         const token = generateToken(user._id, user.role);
 
         res.status(200).json({

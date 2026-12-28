@@ -38,6 +38,10 @@ const userSchema = new mongoose.Schema(
         isApproved: {
             type: Boolean,
             default: false
+        },
+        isRejected: {
+            type: Boolean,
+            default: false
         }
     },
     {
