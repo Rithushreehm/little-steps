@@ -6,7 +6,8 @@ const {
     addPricingPlan,
     getMyPricingPlans,
     updatePricingPlan,
-    deletePricingPlan
+    deletePricingPlan,
+    getProviderPricingPlans
 } = require('../controllers/pricingController');
 
 const { protect } = require('../middleware/authMiddleware');
@@ -23,5 +24,7 @@ router.put('/:id', protect, authorize('provider'), updatePricingPlan);
 
 // Delete pricing plan
 router.delete('/:id', protect, authorize('provider'), deletePricingPlan);
+
+router.get('/provider/:providerId', protect,authorize('parent'),getProviderPricingPlans);
 
 module.exports = router;

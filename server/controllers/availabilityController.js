@@ -235,9 +235,48 @@ const deleteAvailability = async (req, res) => {
     }
 };
 
+// Get available slots for a selected daycare (parent access)
+const getProviderAvailability = async (req, res) => {
+    try {
+        const provider = await Provider.findOne({
+            _id: req.params.providerId,
+            isApproved: true,
+            isRejected: { $ne: true }
+        });
+
+        if (!provider) {
+            return res.status(404).json({
+                message: 'Verified daycare center not found.'
+            });
+        }
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const availability = await Availability.find({
+            provider: provider._id,
+            isAvailable: true,
+            date: { $gte: today },
+            $expr: { $lt: ['$bookedCount', '$capacity'] }
+        }).sort({ date: 1, startTime: 1 });
+
+        res.status(200).json({
+            count: availability.length,
+            availability
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: 'Failed to fetch available slots.',
+            error: error.message
+        });
+    }
+};
+
 module.exports = {
     addAvailability,
     getMyAvailability,
     updateAvailability,
-    deleteAvailability
+    deleteAvailability,
+    getProviderAvailability
 };

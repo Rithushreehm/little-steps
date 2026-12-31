@@ -1,0 +1,136 @@
+
+.provider-dashboard {
+  min-height: 100vh;
+  background: #f6f8f5;
+  color: #263b31;
+  font-family: Arial, sans-serif;
+}
+
+.provider-header {
+  background: #174c3b;
+  color: white;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.provider-header h1 {
+  margin: 0;
+}
+
+.provider-header p {
+  margin: 5px 0 0;
+  color: #dce9df;
+}
+
+.provider-status {
+  background: #fff2df;
+  color: #a45b16;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.provider-content {
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #0000000c;
+}
+
+.provider-content h2 {
+  margin-top: 0;
+}
+
+.provider-subtitle {
+  color: #68766e;
+  line-height: 1.5;
+}
+
+.provider-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 25px;
+}
+
+.provider-form h3 {
+  margin: 20px 0 5px;
+  color: #1d6048;
+}
+
+.provider-form input:not([type="checkbox"]),
+.provider-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #d8e1da;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.provider-form textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.provider-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0;
+}
+
+.provider-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.provider-form button {
+  margin-top: 20px;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #e88a35;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.provider-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.provider-success,
+.provider-error {
+  padding: 12px;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+.provider-success {
+  background: #e7f6eb;
+  color: #21683a;
+}
+
+.provider-error {
+  background: #ffeded;
+  color: #a22b2b;
+}
+
+@media (max-width: 600px) {
+  .provider-content {
+    margin: 15px;
+    padding: 20px;
+  }
+
+  .provider-header {
+    padding: 18px;
+  }
+}

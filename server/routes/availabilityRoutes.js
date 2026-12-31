@@ -6,7 +6,8 @@ const {
     addAvailability,
     getMyAvailability,
     updateAvailability,
-    deleteAvailability
+    deleteAvailability,
+    getProviderAvailability
 } = require('../controllers/availabilityController');
 
 const { protect } = require('../middleware/authMiddleware');
@@ -23,5 +24,7 @@ router.put('/:id', protect, authorize('provider'), updateAvailability);
 
 // Delete availability
 router.delete('/:id', protect, authorize('provider'), deleteAvailability);
+
+router.get('/provider/:providerId',protect,authorize('parent'), getProviderAvailability);
 
 module.exports = router;

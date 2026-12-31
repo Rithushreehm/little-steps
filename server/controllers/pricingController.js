@@ -211,9 +211,43 @@ const deletePricingPlan = async (req, res) => {
     }
 };
 
+// Get active pricing plans for a selected daycare (parent access)
+const getProviderPricingPlans = async (req, res) => {
+    try {
+        const provider = await Provider.findOne({
+            _id: req.params.providerId,
+            isApproved: true,
+            isRejected: { $ne: true }
+        });
+
+        if (!provider) {
+            return res.status(404).json({
+                message: 'Verified daycare center not found.'
+            });
+        }
+
+        const pricingPlans = await PricingPlan.find({
+            provider: provider._id,
+            isActive: true
+        }).sort({ price: 1 });
+
+        res.status(200).json({
+            count: pricingPlans.length,
+            pricingPlans
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: 'Failed to fetch daycare pricing plans.',
+            error: error.message
+        });
+    }
+};
+
 module.exports = {
     addPricingPlan,
     getMyPricingPlans,
     updatePricingPlan,
-    deletePricingPlan
+    deletePricingPlan,
+    getProviderPricingPlans
 };
